@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(python -m pip --version)",
+      "Bash(python -c \"import PySide6; print\\('PySide6 OK', PySide6.__version__\\)\")",
+      "Bash(python -c ' *)",
+      "PowerShell(python -c \"import numpy; print\\('numpy', numpy.__version__\\)\" 2>&1)",
+      "PowerShell(python -c \"import pandas; print\\('pandas ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"import PyInstaller; print\\('PyInstaller', PyInstaller.__version__\\)\" 2>&1; \\(Get-Command iscc -ErrorAction SilentlyContinue\\).Source; Write-Output \"---inno check done---\")",
+      "PowerShell($paths = @\\(\"${env:ProgramFiles\\(x86\\)}\\\\Inno Setup 6\\\\ISCC.exe\",\"$env:ProgramFiles\\\\Inno Setup 6\\\\ISCC.exe\",\"${env:ProgramFiles\\(x86\\)}\\\\Inno Setup 5\\\\ISCC.exe\"\\); $found = $paths | Where-Object { Test-Path $_ }; if \\($found\\) { Write-Output \"FOUND: $found\" } else { Write-Output \"Inno Setup NOT installed\" }; Write-Output \"--- winget available: $\\([bool]\\(Get-Command winget -ErrorAction SilentlyContinue\\)\\) ---\")",
+      "PowerShell($iscc = @\\(\"${env:ProgramFiles\\(x86\\)}\\\\Inno Setup 6\\\\ISCC.exe\",\"$env:ProgramFiles\\\\Inno Setup 6\\\\ISCC.exe\"\\) | Where-Object { Test-Path $_ } | Select-Object -First 1; Write-Output \"ISCC: $iscc\"; & $iscc \"D:\\\\PROJECTS\\\\CoreAudit\\\\installer\\\\CoreAudit.iss\" 2>&1 | Select-Object -Last 20)",
+      "PowerShell(Get-ChildItem -Path \"$env:ProgramFiles\",\"${env:ProgramFiles\\(x86\\)}\",\"$env:LOCALAPPDATA\" -Recurse -Filter \"ISCC.exe\" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName -First 5)",
+      "PowerShell($env:QT_QPA_PLATFORM=\"offscreen\"; python tools/make_icon.py 2>&1)"
+    ]
+  }
+}

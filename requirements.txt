@@ -1,0 +1,11 @@
+# WebMaster dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+aiohttp>=3.9.0
+openpyxl>=3.1.0
+PySide6>=6.6.0
+
+# Note: Excel/CSV export uses openpyxl directly (pure Python). pandas is
+# intentionally NOT required — it pulls in numpy, whose compiled DLL is
+# blocked by some Windows Application Control / Smart App Control policies.
